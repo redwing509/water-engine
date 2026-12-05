@@ -19,7 +19,7 @@ RUN bash -lc '. /usr/lib/openfoam/openfoam2412/etc/bashrc && git clone --depth 1
  && cd /opt/external-solver && ./Allwmake -j'
 # Run as an unprivileged user (Sonar docker:S6471); build steps above still run as root.
 RUN useradd --create-home --uid 10001 runner
-COPY --chown=runner:runner . /bundle
+COPY --chown=runner:runner gci_m13.py gen_m13_case.py run.sh push_results.sh README.md ACCEPTANCE_CRITERIA.md /bundle/
 WORKDIR /bundle
 USER runner
 CMD ["bash", "-lc", "echo 'A/B harness not wired yet: see README section GPU A/B'; nvidia-smi"]
